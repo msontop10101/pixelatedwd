@@ -43,7 +43,7 @@ export default function Home() {
                 href="https://x.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 md:w-9 md:h-9 rounded-2xl border-2 border-[#D3FADE] flex items-center justify-center hover:bg-[#D3FADE]/10 transition-all duration-300"
+                className="w-8 h-8 md:w-9 md:h-9 rounded-[15px] border-2 border-[#D3FADE] flex items-center justify-center hover:bg-[#D3FADE]/10 transition-all duration-300"
               >
                 <Image
                   src="/images/x.svg"
@@ -57,7 +57,7 @@ export default function Home() {
                 href="https://telegram.org"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 md:w-9 md:h-9 rounded-2xl border-2 border-[#D3FADE] flex items-center justify-center hover:bg-[#D3FADE]/10 transition-all duration-300"
+                className="w-8 h-8 md:w-9 md:h-9 rounded-[15px] border-2 border-[#D3FADE] flex items-center justify-center hover:bg-[#D3FADE]/10 transition-all duration-300"
               >
                 <Image
                   src="/images/tele.svg"
@@ -74,15 +74,48 @@ export default function Home() {
 
       {/* Hero Section */}
       <main className="px-[20px] pt-[40px] pb-[20px] min-h-[calc(100vh-120px)]">
-        <div className="flex items-center justify-center h-full">
+        <div className="relative flex items-center justify-center h-full">
+          {/* Background Hero Image */}
           <Image
-            src="/images/hero.svg"
-            alt="Hero"
+            src="/images/heroraw.svg"
+            alt="Hero Background"
             width={0}
             height={0}
-            className="w-full h-auto max-h-[85vh] object-contain"
+            className="w-full h-auto max-h-[85vh] object-contain animate-fade-in"
             priority
           />
+
+          {/* Overlayed Content */}
+          <div className="absolute inset-0 flex flex-col items-center px-[8%]">
+            {/* PIXELATED Text SVG - positioned 10% from top, centered horizontally */}
+            <div className="w-full max-w-6xl absolute top-[18%]">
+              <Image
+                src="/images/herotext.svg"
+                alt="Pixelated"
+                width={0}
+                height={0}
+                className="w-full h-auto animate-slide-in-left"
+                style={{
+                  animationDelay: '0.3s',
+                  opacity: 0,
+                  animationFillMode: 'forwards'
+                }}
+              />
+            </div>
+
+            {/* Contact Us Button - Positioned at bottom right of the hero area */}
+            <button
+              className="absolute bottom-[18%] right-[8%] bg-[#D3FADE] text-[#000000] px-6 py-2 md:px-8 md:py-3 rounded-[18px] font-bold text-xs md:text-sm hover:bg-[#D3FADE]/90 transition-all duration-300 animate-fade-in-up"
+              style={{
+                fontFamily: "'Helvetica Neue', sans-serif",
+                animationDelay: '0.8s',
+                opacity: 0,
+                animationFillMode: 'forwards'
+              }}
+            >
+              CONTACT US
+            </button>
+          </div>
         </div>
       </main>
     </div>
