@@ -43,6 +43,7 @@ export default function Home() {
     handleScroll(); // Call once on mount
 
     return () => window.removeEventListener('scroll', handleScroll);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -269,7 +270,7 @@ export default function Home() {
               className="text-[#152118] text-lg md:text-xl lg:text-2xl font-bold leading-tight tracking-tight max-w-5xl mx-auto"
               style={{ fontFamily: "'Helvetica Neue', sans-serif", lineHeight: '1.3' }}
             >
-              At Pixelated Web Designer, our mission is to transform ideas into powerful digital experiences through creativity, innovation, and precision. We build websites that don't just look good — they perform, inspire, and help brands grow online.
+              At Pixelated Web Designer, our mission is to transform ideas into powerful digital experiences through creativity, innovation, and precision. We build websites that don&apos;t just look good — they perform, inspire, and help brands grow online.
             </p>
           </div>
 
